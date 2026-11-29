@@ -6,8 +6,10 @@ namespace Core.MapData {
         private static int _id;
 
         public static readonly ModifierData BoostModifierData = new BoostModifierData { Name = "Boost", BoostLengthMeters = 300 };
+        public static readonly ModifierData GravSphereModifierData = new GravSphereModifierData {Name = "GravSphere", GravSphereRadiusMeters = 250, GravSphereCenterForce = 10000};
 
         public static readonly ModifierType BoostModifierType = new(BoostModifierData);
+        public static readonly ModifierType GravSphereModifierType = new(GravSphereModifierData);
 
         private ModifierType(ModifierData modifierData) {
             Id = GenerateId;
@@ -21,7 +23,8 @@ namespace Core.MapData {
 
         public static IEnumerable<ModifierType> List() {
             return new[] {
-                BoostModifierType
+                BoostModifierType,
+                GravSphereModifierType
             };
         }
 

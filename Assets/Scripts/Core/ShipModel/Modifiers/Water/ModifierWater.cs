@@ -84,12 +84,12 @@ namespace Core.ShipModel.Modifiers.Water {
         }
 
         // when underwater
-        public void ApplyModifierEffect(Rigidbody ship, ref AppliedEffects effects) {
+        public void ApplyModifierEffect(Rigidbody ship, ref AppliedEffects effects, ref AppliedEffects directEffects) {
             effects.shipDeltaDrag = appliedDrag;
             effects.shipDeltaAngularDrag = appliedAngularDrag;
         }
 
-        public void ApplyInitialEffect(Rigidbody ship, ref AppliedEffects effects) {}
+        public void ApplyInitialEffect(Rigidbody ship, ref AppliedEffects effects, ref AppliedEffects directEffects) {}
 
         public void PlaySubmergedVfx(Vector3 atWorldPosition, Vector3 surfaceImpactVelocity) {
             var localPosition = transform.position + (atWorldPosition - FloatingOrigin.Instance.Origin);

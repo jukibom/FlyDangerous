@@ -266,6 +266,7 @@ namespace Core.Player {
         // Apply all physics updates in fixed intervals (WRITE)
         private void FixedUpdate() {
             if (isLocalPlayer && IsReady) {
+                ShipPhysics.LocalPlayerTriggerCollisionChecks();
                 if (!Game.Instance.GameModeHandler.replayRunning)
                     ShipPhysics.UpdateShip(_pitchInput, _rollInput, _yawInput, _throttleInput, _latHInput, _latVInput, _boostButtonHeld, _velocityLimiterActive,
                         IsVectorFlightAssistActive, IsRotationalFlightAssistActive);
@@ -282,8 +283,8 @@ namespace Core.Player {
                 CmdUpdate(FloatingOrigin.Instance.Origin, _transform.localPosition, _transform.rotation, ShipPhysics.Velocity, ShipPhysics.AngularVelocity,
                     ShipPhysics.CurrentFrameThrust, ShipPhysics.CurrentFrameTorque);
 
-                ShipPhysics.LocalPlayerTriggerCollisionChecks();
                 ShipPhysics.GeometryCollisionCheck();
+                ShipPhysics.ClearDirectEffects();  
             }
         }
 

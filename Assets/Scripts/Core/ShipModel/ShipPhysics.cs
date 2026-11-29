@@ -37,6 +37,11 @@ namespace Core.ShipModel {
             public float modifierShipDeltaThrust;
             public float modifierShipDrag;
             public float modifierShipAngularDrag;
+            public Vector3 directModifierShipForce;
+            public float directModifierShipDeltaSpeedCap;
+            public float directModifierShipDeltaThrust;
+            public float directModifierShipDrag;
+            public float directModifierShipAngularDrag;
             public List<Component> activeModifiers;
             public List<Component> prevactiveModifiers;
             public uint tick;
@@ -107,6 +112,7 @@ namespace Core.ShipModel {
             _feedbackEngine ? _feedbackEngine : _feedbackEngine = GetComponent<FeedbackEngine>();
 
         public ref AppliedEffects AppliedEffects => ref _modifierEngine.AppliedEffects;
+        public ref AppliedEffects DirectEffects => ref _modifierEngine.DirectEffects;
 
         public ShipParameters FlightParameters {
             get {
@@ -406,7 +412,7 @@ namespace Core.ShipModel {
             // clamp max speed in general including boost variance (max boost speed minus max speed) and applied effects
             targetRigidbody.linearVelocity = Vector3.ClampMagnitude(targetRigidbody.linearVelocity,
                 FlightParameters.maxSpeed + CurrentBoostedMaxSpeedDelta +
-                _modifierEngine.AppliedEffects.shipDeltaSpeedCap);
+                _modifierEngine.AppliedEffects.shipDeltaSpeedCap + _modifierEngine.DirectEffects.shipDeltaSpeedCap);
 
             // calculate g-force 
             _gForce = Math.Abs((Velocity - _prevVelocity).magnitude / (Time.fixedDeltaTime * 9.8f));
@@ -417,7 +423,7 @@ namespace Core.ShipModel {
                 _boostCapacitorPercent + FlightParameters.boostCapacityPercentChargeRate * Time.fixedDeltaTime);
 
             // copy defaults before modifying
-            MaxThrustWithBoost = FlightParameters.maxThrust + _modifierEngine.AppliedEffects.shipDeltaThrust;
+            MaxThrustWithBoost = FlightParameters.maxThrust + _modifierEngine.AppliedEffects.shipDeltaThrust + _modifierEngine.DirectEffects.shipDeltaThrust;
             MaxTorqueWithBoost = FlightParameters.maxThrust * FlightParameters.torqueThrustMultiplier;
             CurrentBoostedMaxSpeedDelta = _boostedMaxSpeedDelta;
 
@@ -472,7 +478,7 @@ namespace Core.ShipModel {
             UpdateBoostStatus();
             /* FLIGHT ASSISTS */
             var maxSpeedWithBoost = FlightParameters.maxSpeed + CurrentBoostedMaxSpeedDelta +
-                                    _modifierEngine.AppliedEffects.shipDeltaSpeedCap;
+                                    _modifierEngine.AppliedEffects.shipDeltaSpeedCap + _modifierEngine.DirectEffects.shipDeltaSpeedCap;
             if (vectorFlightAssistActive) CalculateVectorControlFlightAssist(maxSpeedWithBoost);
             if (rotationalFlightAssistActive) CalculateRotationalDampeningFlightAssist();
 
@@ -491,6 +497,10 @@ namespace Core.ShipModel {
             }
 
             _prevVelocity = Velocity;
+        }
+        public void ClearDirectEffects()
+        {
+            _modifierEngine.ClearDirectEffects();
         }
 
         public void WaterTransition(WaterTransition waterTransition) {
@@ -567,7 +577,7 @@ namespace Core.ShipModel {
             _shipInstrumentData.VectorFlightAssistActive = VectorFlightAssistActive;
             _shipInstrumentData.RotationalFlightAssistActive = RotationalFlightAssistActive;
             _shipInstrumentData.ThrustOverchargeNormalized =
-                _modifierEngine.AppliedEffects.shipDeltaThrust / _shipParameters.maxThrust;
+                (_modifierEngine.AppliedEffects.shipDeltaThrust + _modifierEngine.DirectEffects.shipDeltaThrust) / _shipParameters.maxThrust;
         }
 
         private void UpdateFeedbackData() {
@@ -661,14 +671,14 @@ namespace Core.ShipModel {
             );
 
             /* DRAG */
-            targetRigidbody.linearDamping = FlightParameters.drag + _modifierEngine.AppliedEffects.shipDeltaDrag;
+            targetRigidbody.linearDamping = FlightParameters.drag + _modifierEngine.AppliedEffects.shipDeltaDrag + _modifierEngine.DirectEffects.shipDeltaDrag;
             targetRigidbody.angularDamping =
-                FlightParameters.angularDrag + _modifierEngine.AppliedEffects.shipDeltaAngularDrag;
+                FlightParameters.angularDrag + _modifierEngine.AppliedEffects.shipDeltaAngularDrag + _modifierEngine.DirectEffects.shipDeltaAngularDrag;
 
             /* THRUST */
             // standard thrust calculated per-axis (each axis has it's own max thrust component including boost)
             var thrust = thrustInput * MaxThrustWithBoost;
-            targetRigidbody.AddForce(transform.TransformDirection(thrust) + _modifierEngine.AppliedEffects.shipForce);
+            targetRigidbody.AddForce(transform.TransformDirection(thrust) + _modifierEngine.AppliedEffects.shipForce + _modifierEngine.DirectEffects.shipForce);
 
             /* TORQUE */
             // torque is applied entirely independently, this may be looked at later.
@@ -685,7 +695,7 @@ namespace Core.ShipModel {
 
             // output var for indicators etc
             CurrentFrameThrust =
-                thrustInput * (FlightParameters.maxThrust + _modifierEngine.AppliedEffects.shipDeltaThrust);
+                thrustInput * (FlightParameters.maxThrust + _modifierEngine.AppliedEffects.shipDeltaThrust + _modifierEngine.DirectEffects.shipDeltaThrust);
             CurrentFrameTorque = torque / FlightParameters.inertiaTensorMultiplier;
         }
 
@@ -865,6 +875,12 @@ namespace Core.ShipModel {
                 modifierShipDrag = AppliedEffects.shipDeltaDrag,
                 modifierShipAngularDrag = AppliedEffects.shipDeltaAngularDrag,
 
+                directModifierShipForce = DirectEffects.shipForce,
+                directModifierShipDeltaSpeedCap = DirectEffects.shipDeltaSpeedCap,
+                directModifierShipDeltaThrust = DirectEffects.shipDeltaThrust,
+                directModifierShipDrag = DirectEffects.shipDeltaDrag,
+                directModifierShipAngularDrag = DirectEffects.shipDeltaAngularDrag,
+
                 activeModifiers = new List<Component>(_activeModifiers),
                 prevactiveModifiers = new List<Component>(_prevActiveModifiers),
 
@@ -884,14 +900,15 @@ namespace Core.ShipModel {
             _boostedMaxSpeedDelta = shipSnapShot.boostedMaxSpeedDelta;
 
             _modifierEngine.SetDirect(shipSnapShot.modifierShipForce, shipSnapShot.modifierShipDeltaSpeedCap, shipSnapShot.modifierShipDeltaThrust, shipSnapShot.modifierShipDrag, 
-                                      shipSnapShot.modifierShipAngularDrag);
+                                      shipSnapShot.modifierShipAngularDrag,
+                                      shipSnapShot.directModifierShipForce, shipSnapShot.directModifierShipDeltaSpeedCap, shipSnapShot.directModifierShipDeltaThrust, shipSnapShot.directModifierShipDrag, 
+                                      shipSnapShot.directModifierShipAngularDrag);
 
             _activeModifiers = shipSnapShot.activeModifiers;
             _prevActiveModifiers = shipSnapShot.prevactiveModifiers;
  
             _boostRecharging = shipSnapShot.boostRecharging;
             _prevVelocity = shipSnapShot.previousVelocity;
-
         }
         
         #endregion

@@ -31,6 +31,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4517058397214763168}
+  - {fileID: 8960935659465735345}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8128316740103432845
@@ -47,7 +48,143 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierType: Boost
   modifierBoost: {fileID: 4448244419572128406}
-  boostTrailLength: 15000
+  modifierGravSphere: {fileID: 3370554354012222099}
+  boostTrailLength: 300
+  gravSphereRadius: 250
+  gravSphereCenterForce: 10000
+--- !u!1001 &3619176856621312969
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8128316740103432844}
+    m_Modifications:
+    - target: {fileID: -7133847500662695590, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: gravSphereRadius
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: -7133847500662695590, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: gravSphereCenterForce
+      value: 1000000
+      objectReference: {fileID: 0}
+    - target: {fileID: 376523750610611962, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 376523750610611962, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 376523750610611962, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 376523750610611962, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 486942975931100073, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1015400864765348234, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1405073341621824809, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f4966d1eedd7f398a8be29227c8dd6b2, type: 2}
+    - target: {fileID: 1405346302583399808, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_Radius
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731257, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_Name
+      value: Modifier Grav Sphere
+      objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731257, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6286326424482690723, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+      propertyPath: attractorRadius
+      value: 1000
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+--- !u!114 &3370554354012222099 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -7133847500662695590, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+  m_PrefabInstance: {fileID: 3619176856621312969}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167282dd18b6cd74fb391f778908f5a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Core.ShipModel.Modifiers.GravSphere.ModifierGravSphere
+--- !u!4 &8960935659465735345 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5648153489116731256, guid: 0c97d443cc9b4e9ad884485e82d36396, type: 3}
+  m_PrefabInstance: {fileID: 3619176856621312969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8128316739772612568
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56,6 +193,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8128316740103432844}
     m_Modifications:
+    - target: {fileID: 1516465810693073866, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: lengthMeters
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 2464817669291757641, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_PropertySheet.m_Float.m_Array.Array.data[0].m_Value
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085226670800182216, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_Height
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3085226670800182216, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_Center.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3827238242702308349, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5581863987755361614, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: boostStreamLengthMeters
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 5648153489116731256, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
       propertyPath: m_RootOrder
       value: -1
@@ -104,6 +265,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Modifier Boost
       objectReference: {fileID: 0}
+    - target: {fileID: 5648153489116731257, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6495226488783365298, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7107179414703966664, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7821756686331068155, guid: cb002991e53ec21449d8bd480a5a678a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: -876546973899608171, guid: b5539fd1b911f254eaa15117ed7b3a89, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

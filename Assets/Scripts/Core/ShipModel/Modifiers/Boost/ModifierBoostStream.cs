@@ -34,7 +34,7 @@ namespace Core.ShipModel.Modifiers.Boost {
             }
         }
 
-        public void ApplyModifierEffect(Rigidbody shipRigidBody, ref AppliedEffects effects) {
+        public void ApplyModifierEffect(Rigidbody shipRigidBody, ref AppliedEffects effects, ref AppliedEffects directEffects) {
             var streamTransform = transform;
 
             // apply force along the funnel with force linear equivalent to the distance from the source
@@ -55,7 +55,7 @@ namespace Core.ShipModel.Modifiers.Boost {
             }
         }
 
-        public void ApplyInitialEffect(Rigidbody ship, ref AppliedEffects effects) {}
+        public void ApplyInitialEffect(Rigidbody ship, ref AppliedEffects effects, ref AppliedEffects directEffects) {}
 
         // for some reason the unity editor insists on resetting the vfx which makes building levels a PITA
         public void OnGUI() {

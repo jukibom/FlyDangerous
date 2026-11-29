@@ -34,7 +34,7 @@ namespace Core.ShipModel.Modifiers.Boost {
             _boostSound = GetComponent<AudioSource>();
         }
 
-        public void ApplyModifierEffect(Rigidbody shipRigidBody, ref AppliedEffects effects) {
+        public void ApplyModifierEffect(Rigidbody shipRigidBody, ref AppliedEffects effects, ref AppliedEffects directEffects) {
             //Gets executed every tick the ship spends inside a modifier.
             if (!_boostSound.isPlaying) _boostSound.Play();
 
@@ -48,7 +48,7 @@ namespace Core.ShipModel.Modifiers.Boost {
             if (!parameters.useAltBoosters) effects.shipForce += transform.forward * shipForceAdd;
         }
 
-        public void ApplyInitialEffect(Rigidbody shipRigidBody, ref AppliedEffects effects) {
+        public void ApplyInitialEffect(Rigidbody shipRigidBody, ref AppliedEffects effects, ref AppliedEffects directEffects) {
             var parameters = shipRigidBody.gameObject.GetComponent<ShipPlayer>().ShipPhysics.FlightParameters;
             // when using ballistic boost, bodel force is applied once
             if (parameters.useAltBoosters) {

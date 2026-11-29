@@ -93,11 +93,13 @@ namespace Core.Replays {
                     boostHeld = _targetShip.BoostButtonHeld,
                     limiterHeld = _targetShip.VelocityLimitActive,
                     shipLightsEnabled = _targetShip.IsNightVisionActive,
-                    modifierShipForce = _targetShip.AppliedEffects.shipForce,
-                    modifierShipDeltaSpeedCap = _targetShip.AppliedEffects.shipDeltaSpeedCap,
-                    modifierShipDeltaThrust = _targetShip.AppliedEffects.shipDeltaThrust,
-                    modifierShipDrag = _targetShip.AppliedEffects.shipDeltaDrag,
-                    modifierShipAngularDrag = _targetShip.AppliedEffects.shipDeltaAngularDrag
+
+                    //Applied effects and direct effects can be merged in the input frame since it is overwritten each frame. 
+                    modifierShipForce = _targetShip.AppliedEffects.shipForce + _targetShip.DirectEffects.shipForce,
+                    modifierShipDeltaSpeedCap = _targetShip.AppliedEffects.shipDeltaSpeedCap + _targetShip.DirectEffects.shipDeltaSpeedCap,
+                    modifierShipDeltaThrust = _targetShip.AppliedEffects.shipDeltaThrust + _targetShip.DirectEffects.shipDeltaThrust,
+                    modifierShipDrag = _targetShip.AppliedEffects.shipDeltaDrag + _targetShip.DirectEffects.shipDeltaDrag,
+                    modifierShipAngularDrag = _targetShip.AppliedEffects.shipDeltaAngularDrag + _targetShip.DirectEffects.shipDeltaAngularDrag
                 });
 
                 _ticks++;

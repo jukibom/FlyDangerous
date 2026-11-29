@@ -25,9 +25,11 @@ namespace Core.ShipModel.Modifiers {
         [SerializeField] private float maxShipAngularDrag = 10;
 
         [SerializeField] private AppliedEffects appliedEffects;
+        [SerializeField] private AppliedEffects directEffects;
         private Func<bool> _isBoosting = () => false;
 
         public ref AppliedEffects AppliedEffects => ref appliedEffects;
+        public ref AppliedEffects DirectEffects => ref directEffects;
 
         public void Initialize(Func<bool> isShipBoosting) {
             _isBoosting = isShipBoosting;
@@ -35,6 +37,7 @@ namespace Core.ShipModel.Modifiers {
 
         public void Reset() {
             appliedEffects = new AppliedEffects();
+            directEffects = new AppliedEffects();
         }
 
         public void FixedUpdate() {
@@ -56,20 +59,41 @@ namespace Core.ShipModel.Modifiers {
             appliedEffects.shipDeltaAngularDrag = Mathf.Min(appliedEffects.shipDeltaAngularDrag, maxShipAngularDrag);
         }
 
+        public void ClearDirectEffects() {
+            if (!Game.Instance.GameModeHandler.HasStarted) return;
+            directEffects.shipDeltaSpeedCap = 0f;
+            directEffects.shipForce = Vector3.zero;
+            directEffects.shipDeltaThrust *= 0f;
+            directEffects.shipDeltaDrag *= 0f;
+            directEffects.shipDeltaAngularDrag *= 0f;
+
+            directEffects.shipForce = Vector3.zero;
+            directEffects.shipDeltaSpeedCap = 0f;
+            directEffects.shipDeltaThrust = 0f;
+            directEffects.shipDeltaDrag = 0f;
+            directEffects.shipDeltaAngularDrag = 0f;
+        }
+
         public void ApplyModifier(Rigidbody shipRigidBody, IModifier modifier) {
-            modifier.ApplyModifierEffect(shipRigidBody, ref appliedEffects);
+            modifier.ApplyModifierEffect(shipRigidBody, ref appliedEffects, ref directEffects);
         }
 
         public void ApplyInitial(Rigidbody shipRigidBody, IModifier modifier) {
-            modifier.ApplyInitialEffect(shipRigidBody, ref appliedEffects);
+            modifier.ApplyInitialEffect(shipRigidBody, ref appliedEffects, ref directEffects);
         }
 
-        public void SetDirect(Vector3 shipForce, float shipDeltaSpeedCap, float shipDeltaThrust, float shipDrag, float shipAngularDrag) {
+        public void SetDirect(Vector3 shipForce, float shipDeltaSpeedCap, float shipDeltaThrust, float shipDrag, float shipAngularDrag,
+                Vector3 directForce = default, float directDeltaSpeedCap = 0f , float directDeltaThrust = 0f , float directDrag = 0f, float directAngularDrag = 0f) {
             appliedEffects.shipForce = shipForce;
             appliedEffects.shipDeltaSpeedCap = shipDeltaSpeedCap;
             appliedEffects.shipDeltaThrust = shipDeltaThrust;
             appliedEffects.shipDeltaDrag = shipDrag;
             appliedEffects.shipDeltaAngularDrag = shipAngularDrag;
+            directEffects.shipForce = directForce;
+            directEffects.shipDeltaSpeedCap = directDeltaSpeedCap;
+            directEffects.shipDeltaThrust = directDeltaThrust;
+            directEffects.shipDeltaDrag = directDrag;
+            directEffects.shipDeltaAngularDrag = directAngularDrag;
         }
     }
 }
