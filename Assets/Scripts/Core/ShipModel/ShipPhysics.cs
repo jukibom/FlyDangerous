@@ -12,6 +12,7 @@ using Gameplay;
 using JetBrains.Annotations;
 using Misc;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.XR;
 
 namespace Core.ShipModel {
@@ -817,14 +818,17 @@ namespace Core.ShipModel {
                         _activeModifiers.Add(modifier);
                     }
                 }
+            }
+        }
 
-                for (var i = 0; i < _activeModifiers.Count; i++) {
+        public void ApplyModifiers()
+        {
+            for (var i = 0; i < _activeModifiers.Count; i++) {
                     if (!_prevActiveModifiers.Contains(_activeModifiers[i])) {
                         _modifierEngine.ApplyInitial(targetRigidbody, _activeModifiers[i] as IModifier);
                     }
                     _modifierEngine.ApplyModifier(targetRigidbody, _activeModifiers[i] as IModifier);
                 }
-            }
         }
 
         private void BillboardCollisionCheck() {
